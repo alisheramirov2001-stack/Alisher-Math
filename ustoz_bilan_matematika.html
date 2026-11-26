@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ustoz bilan matematika</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#2563eb;--violet:#7c3aed;--line:#e5eaf2;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:white;padding:28px 18px}
+.wrap{max-width:1050px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:clamp(22px,4vw,32px);letter-spacing:-.5px}
+.tag{opacity:.9;margin:5px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button{border:1px solid #ffffff55;background:#ffffff18;color:white;padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:650}
+nav button.active,nav button:hover{background:white;color:#4338ca}
+main{padding:24px 16px 45px}
+.panel{display:none}.panel.active{display:block}
+.hero{padding:25px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px #1e293b0a}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}
+.hero p{color:var(--muted);margin:0;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #1e293b08}
+.card h2,.card h3{margin:0 0 10px}
+.muted{color:var(--muted)}
+label{display:block;font-weight:650;margin:12px 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:#172033}
+.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:13px}
+.btn:hover{filter:brightness(.95)}
+.result{margin-top:12px;padding:12px;border-radius:11px;background:#eff6ff;border:1px solid #bfdbfe;white-space:pre-wrap;overflow-wrap:anywhere}
+.result.error{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.result.good{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+ul{padding-left:22px}
+footer{text-align:center;padding:24px;color:var(--muted);border-top:1px solid var(--line)}
+.math{font-family:Cambria,Georgia,serif;font-size:1.15em}
+.quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.quiz-option:hover{border-color:var(--blue)}
+@media(max-width:560px){header{padding:22px 14px}nav button{flex:1}main{padding:16px 12px 30px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">📘 Ustoz bilan matematika</div>
+        <p class="tag">Matematika — tushunarli, bosqichma-bosqich!</p>
+      </div>
+    </div>
+    <nav aria-label="Asosiy menyu">
+      <button class="active" data-tab="home">Bosh sahifa</button>
+      <button data-tab="tools">Kalkulyatorlar</button>
+      <button data-tab="quiz">Test</button>
+      <button data-tab="challenge">Haftalik masala</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="home" class="panel active">
+    <div class="hero">
+      <h1>Matematikani birga o‘rganamiz!</h1>
+      <p>5–11-sinflar, olimpiada va milliy sertifikatga tayyorgarlik uchun darslar, mashqlar va foydali matematik vositalar.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><h3>📚 Mavzular</h3><p class="muted">Algebra, geometriya, tenglamalar, funksiyalar, trigonometriya va boshqa mavzular.</p></article>
+      <article class="card"><h3>🧠 Mustaqil mashq</h3><p class="muted">Test savollarini ishlab, javobingizni darhol tekshiring.</p></article>
+      <article class="card"><h3>✍️ Matematik vositalar</h3><p class="muted">Kvadrat tenglama va sonni tub ko‘paytuvchilarga ajratish kalkulyatorlari.</p></article>
+    </div>
+  </section>
+
+  <section id="tools" class="panel">
+    <div class="hero"><h1>Matematik kalkulyatorlar</h1><p>Qiymatlarni kiriting va hisoblash tugmasini bosing.</p></div>
+    <div class="grid">
+      <article class="card">
+        <h2>Kvadrat tenglama</h2>
+        <p class="math">ax² + bx + c = 0</p>
+        <label for="qa">a</label><input id="qa" type="number" step="any" value="1">
+        <label for="qb">b</label><input id="qb" type="number" step="any" value="-5">
+        <label for="qc">c</label><input id="qc" type="number" step="any" value="6">
+        <button class="btn" id="solveQuadratic">Hisoblash</button>
+        <div id="qResult" class="result" aria-live="polite">Natija shu yerda ko‘rinadi.</div>
+      </article>
+      <article class="card">
+        <h2>Tub ko‘paytuvchilarga ajratish</h2>
+        <label for="factorN">Natural son (2 dan 1 000 000 000 000 gacha)</label>
+        <input id="factorN" type="number" min="2" max="1000000000000" step="1" value="360">
+        <button class="btn" id="factorBtn">Ajratish</button>
+        <div id="factorResult" class="result" aria-live="polite">Masalan: 360 = 2³ · 3² · 5</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel">
+    <div class="hero"><h1>Tezkor matematika testi</h1><p>Variantni tanlang. Natijani darhol bilib olasiz.</p></div>
+    <article class="card" style="margin-top:18px">
+      <div id="quizProgress" class="muted">1-savol</div>
+      <h2 id="quizQuestion">Agar x + 1/x = 3 bo‘lsa, x² + 1/x² ni toping.</h2>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback" class="result" aria-live="polite">Javobni tanlang.</div>
+      <button class="btn" id="nextQuiz" style="display:none">Keyingi savol</button>
+      <div id="quizScore" class="result good" style="display:none"></div>
+    </article>
+  </section>
+
+  <section id="challenge" class="panel">
+    <div class="hero"><h1>Haftalik masala</h1><p>Avval mustaqil yechib ko‘ring, keyin yechimni oching.</p></div>
+    <article class="card" style="margin-top:18px">
+      <h2 class="math">Agar x + 1/x = 3 bo‘lsa, x³ + 1/x³ ni toping.</h2>
+      <p class="muted">Eslatma: kub yig‘indisi uchun <span class="math">a³+b³=(a+b)³−3ab(a+b)</span> formuladan foydalaning.</p>
+      <button class="btn" id="showChallenge">Yechimini ko‘rsatish</button>
+      <div id="challengeSolution" class="result" style="display:none">x + 1/x = 3 va x·(1/x)=1.\n\nx³ + 1/x³ = (x + 1/x)³ − 3·x·(1/x)·(x + 1/x)\n= 3³ − 3·1·3\n= 27 − 9\n= 18.\n\nJavob: 18.</div>
+    </article>
+  </section>
+</main>
+<footer>© <span id="year"></span> Ustoz bilan matematika · Bilim sari birgalikda!</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+  });
+});
+
+const qResult = document.getElementById('qResult');
+document.getElementById('solveQuadratic').addEventListener('click', () => {
+  const a = Number(document.getElementById('qa').value);
+  const b = Number(document.getElementById('qb').value);
+  const c = Number(document.getElementById('qc').value);
+  if (![a,b,c].every(Number.isFinite) || document.getElementById('qa').value.trim()==='' ||
+      document.getElementById('qb').value.trim()==='' || document.getElementById('qc').value.trim()==='') {
+    qResult.className='result error'; qResult.textContent='Iltimos, a, b va c qiymatlarini to‘g‘ri kiriting.'; return;
+  }
+  if (a === 0) { qResult.className='result error'; qResult.textContent='a = 0 bo‘lishi mumkin emas. Bu kvadrat tenglama emas.'; return; }
+  const d = b*b - 4*a*c;
+  let out = 'D = b² − 4ac = ' + d + '\\n';
+  if (d > 0) {
+    const x1=(-b+Math.sqrt(d))/(2*a), x2=(-b-Math.sqrt(d))/(2*a);
+    out += 'Ikki haqiqiy ildiz:\\nx₁ = ' + x1 + '\\nx₂ = ' + x2;
+  } else if (d === 0) out += 'Bitta (ikkilangan) ildiz:\\nx = ' + (-b/(2*a));
+  else {
+    const real=-b/(2*a), imag=Math.sqrt(-d)/(2*Math.abs(a));
+    out += 'Haqiqiy ildiz yo‘q. Kompleks ildizlar:\\nx₁ = ' + real + ' + ' + imag + 'i\\nx₂ = ' + real + ' − ' + imag + 'i';
+  }
+  qResult.className='result good'; qResult.textContent=out;
+});
+
+document.getElementById('factorBtn').addEventListener('click', () => {
+  const input=document.getElementById('factorN').value;
+  let n=Number(input), original=n;
+  const box=document.getElementById('factorResult');
+  if(input.trim()==='' || !Number.isSafeInteger(n) || n<2 || n>1000000000000) {
+    box.className='result error'; box.textContent='2 dan 1 000 000 000 000 gacha bo‘lgan butun son kiriting.'; return;
+  }
+  const factors=[];
+  let count=0;
+  while(n%2===0){count++;n/=2;} if(count) factors.push(count===1?'2':'2^'+count);
+  for(let d=3; d*d<=n; d+=2){
+    count=0; while(n%d===0){count++;n/=d;}
+    if(count) factors.push(count===1?String(d):d+'^'+count);
+  }
+  if(n>1) factors.push(String(n));
+  box.className='result good'; box.textContent=original+' = '+factors.join(' · ');
+});
+
+const questions=[
+ {q:'Agar x + 1/x = 3 bo‘lsa, x² + 1/x² ni toping.',opts:['6','7','9','3'],ans:1,exp:'(x+1/x)² = x²+2+1/x². Demak, 9−2=7.'},
+ {q:'2x − 5 = 11 tenglamani yeching.',opts:['3','6','8','−8'],ans:1,exp:'2x=16, demak x=8.'},
+ {q:'(a+b)² formulasi qaysi?',opts:['a²+b²','a²−2ab+b²','a²+2ab+b²','a²−b²'],ans:2,exp:'(a+b)²=a²+2ab+b².'},
+ {q:'Uchburchak ichki burchaklari yig‘indisi nechaga teng?',opts:['90°','180°','270°','360°'],ans:1,exp:'Har qanday yassi uchburchak ichki burchaklari yig‘indisi 180°.'},
+ {q:'3⁴ · 3² ni soddalashtiring.',opts:['3⁶','9⁶','3⁸','6³'],ans:0,exp:'Bir xil asosli darajalar ko‘paytirilganda ko‘rsatkichlar qo‘shiladi: 3^(4+2)=3⁶.'}
+];
+let qi=0,score=0,answered=false;
+const qEl=document.getElementById('quizQuestion'), optsEl=document.getElementById('quizOptions'), fb=document.getElementById('quizFeedback'), next=document.getElementById('nextQuiz');
+function renderQuiz(){
+ answered=false; document.getElementById('quizProgress').textContent=(qi+1)+' / '+questions.length+'-savol';
+ qEl.textContent=questions[qi].q; optsEl.innerHTML=''; fb.className='result'; fb.textContent='Javobni tanlang.'; next.style.display='none';
+ questions[qi].opts.forEach((opt,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=String.fromCharCode(65+i)+') '+opt;b.addEventListener('click',()=>choose(i));optsEl.appendChild(b);});
+}
+function choose(i){
+ if(answered)return; answered=true; const item=questions[qi];
+ if(i===item.ans){score++;fb.className='result good';fb.textContent='To‘g‘ri! '+item.exp;}
+ else{fb.className='result error';fb.textContent='Bu safar xato. To‘g‘ri javob: '+String.fromCharCode(65+item.ans)+') '+item.opts[item.ans]+'. '+item.exp;}
+ next.style.display='inline-block'; next.textContent=qi===questions.length-1?'Natijani ko‘rish':'Keyingi savol';
+}
+next.addEventListener('click',()=>{
+ qi++;
+ if(qi<questions.length)renderQuiz();
+ else{qEl.textContent='Test yakunlandi!';optsEl.innerHTML='';fb.style.display='none';next.style.display='none';const s=document.getElementById('quizScore');s.style.display='block';s.textContent='Natija: '+score+' / '+questions.length+'. '+(score===questions.length?'Ajoyib!':'Yana mashq qilib ko‘ring.');}
+});
+document.getElementById('showChallenge').addEventListener('click',()=>{
+ const s=document.getElementById('challengeSolution');s.style.display=s.style.display==='none'?'block':'none';
+ document.getElementById('showChallenge').textContent=s.style.display==='none'?'Yechimini ko‘rsatish':'Yechimni yashirish';
+});
+renderQuiz();
+</script>
+</body>
+</html>
